@@ -1,0 +1,26 @@
+spring:
+  cache:
+    cache-names: divisionsCache
+  application:
+    name: refactoring
+
+resilience4j:
+  ratelimiter:
+    instances:
+      blipRateLimiter:
+        limitForPeriod: 200
+        limitRefreshPeriod: 60s
+        timeoutDuration: 0s
+
+  thread-pool-bulkhead:
+    instances:
+      blipBulkhead:
+        maxThreadPoolSize: 10
+        queueCapacity: 50
+        coreThreadPoolSize: 5
+
+  timelimiter:
+    instances:
+      blipTimeLimiter:
+        timeoutDuration: 5s
+        cancelRunningFuture: true
