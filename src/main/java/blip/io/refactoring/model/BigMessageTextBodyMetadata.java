@@ -4,7 +4,7 @@ import java.util.UUID;
 
 public record BigMessageTextBodyMetadata(
         String conversationId,
-        String divisionId,
+        Long divisionId,
         String content,
         String audioUrl,
         Long duration

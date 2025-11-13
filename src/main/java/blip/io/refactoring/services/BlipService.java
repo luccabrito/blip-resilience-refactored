@@ -7,6 +7,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.util.concurrent.atomic.AtomicInteger;
+
 @Service
 public class BlipService {
 
@@ -25,7 +27,7 @@ public class BlipService {
                 messageId, messageAudioMetadata.conversationId());
 
         String conversationId = messageAudioMetadata.conversationId();
-        String divisionId = messageAudioMetadata.divisionId();
+        Long divisionId = messageAudioMetadata.divisionId();
 
         BlipDivisionDto division = divisionService.getDivisionDataById(divisionId);
 

@@ -7,5 +7,5 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public interface BlipGateway {
-    CompletableFuture<BlipDivisionDto> getDivisionById(String divisionId);
+    CompletableFuture<BlipDivisionDto> getDivisionById(Long divisionId);
 }
